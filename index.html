@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja-JP">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  
+  <script>
+    const config = {
+      title: "神戸市須磨区の小学校の教員同士のセッ〇ス動画が流出",
+      description: "教室の中でＡＶみたくヤっちゃう",
+      // X(Twitter)のタイムラインで大きく表示したい画像のURL
+      ogpImageUrl: "https://assets.st-note.com/img/1774893241-fkn2WsV5bDrqOaUw9pJcgG4h.png",
+      // 2段階目で一瞬全画面表示したい画像のURL
+      flashImageUrl: "https://assets.st-note.com/img/1774894280-TbEjJfGoV1D9kgQWmewiCq7U.png",
+      // 最終的に飛ばしたい先のURL（TikTok Liteなど）
+      destinationUrl: "https://lite.tiktok.com/t/ZS98mC51BtaNm-l12t5/",
+      // それぞれの画面を見せる秒数（1000 = 1秒）
+      htmlDisplayTime: 1200,
+      imageDisplayTime: 800
+    };
+  </script>
+  <title>読み込み中...</title>
+  <script>document.title = config.title;</script>
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <script>
+    const metaTags = [
+      { name: "twitter:title", content: config.title },
+      { name: "twitter:description", content: config.description },
+      { name: "twitter:image", content: config.ogpImageUrl },
+      { property: "og:title", content: config.title },
+      { property: "og:description", content: config.description },
+      { property: "og:image", content: config.ogpImageUrl },
+      { property: "og:type", content: "website" }
+    ];
+    metaTags.forEach(tag => {
+      const element = document.createElement('meta');
+      Object.keys(tag).forEach(key => element.setAttribute(key, tag[key]));
+      document.head.appendChild(element);
+    });
+  </script>
+
+  <style>
+    body { 
+      margin: 0; padding: 0; font-family: sans-serif; background-color: #000; color: #fff; 
+      display: flex; flex-direction: column; min-height: 100vh; overflow: hidden;
+    }
+    .header-bar { 
+      background: #000; border-bottom: 0.5px solid #333; padding: 12px; text-align: center; font-weight: bold; font-size: 14px;
+    }
+    .login-tag {
+      background: #fff; color: #000; padding: 4px 12px; border-radius: 20px; margin-left: 8px; font-size: 12px;
+    }
+    .main-area {
+      flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
+    }
+    .news-card {
+      background: #111; border: 1px solid #222; border-radius: 16px; padding: 24px; max-width: 450px; width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6); text-align: left;
+    }
+    .badge {
+      display: inline-block; background: #1d9bf0; color: #fff; font-size: 11px; padding: 2px 10px; border-radius: 4px; margin-bottom: 12px;
+    }
+    .news-title { font-size: 22px; font-weight: 800; line-height: 1.4; margin: 0 0 10px 0; }
+    .news-desc { color: #888; font-size: 14px; margin-bottom: 20px; }
+    .loading-info { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #444; }
+    .spinner {
+      border: 2px solid #222; border-top: 2px solid #555; border-radius: 50%;
+      width: 16px; height: 16px; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    #flash-image-layer {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background-color: #000; display: none; justify-content: center; align-items: center; z-index: 9999;
+    }
+    #flash-image-layer img {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+    }
+  </style>
+
+  <script>
+    window.onload = function() {
+      // タイトルと説明文を画面に反映
+      document.querySelector('.news-title').innerText = config.title;
+      document.querySelector('.news-desc').innerText = config.description;
+      document.getElementById('flash-img').src = config.flashImageUrl;
+
+      // 1段階目表示後、指定時間後に2段階目（画像）へ
+      setTimeout(() => {
+        document.getElementById('flash-image-layer').style.display = 'flex';
+        
+        // 2段階目表示後、指定時間後に最終URLへ
+        setTimeout(() => {
+          window.location.href = config.destinationUrl;
+        }, config.imageDisplayTime);
+        
+      }, config.htmlDisplayTime);
+    };
+  </script>
+</head>
+<body>
+  <div class="header-bar">
+    限定コンテンツ公開中 <span class="login-tag">無料ログインして見る →</span>
+  </div>
+
+  <div class="main-area">
+    <div class="news-card">
+      <div class="badge">▶ 𝕏 トレンド動画あり</div>
+      <h1 class="news-title"></h1>
+      <p class="news-desc"></p>
+      
+      <div class="loading-info">
+        <div class="spinner"></div>
+        <span>公式ページへ移動しています...</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash-image-layer">
+    <img id="flash-img" src="" alt="Loading...">
+  </div>
+</body>
+</html>
